@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F19">
+  <meta
+    name="description"
+    content="Oráculo del Efecto Mariposa: descubre cómo una pequeña decisión trivial de hoy puede desatar una cadena causal épica hasta dentro de 10 años."
+  >
+  <title>Oráculo del Efecto Mariposa</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F19'/%3E%3Cpath d='M30 30L16 16c-4-2-7 2-5 7l6 8 13 2zm4 0l14-14c4-2 7 2 5 7l-6 8-13 2zm-4 3l-12 0-3 8c1 4 6 5 9 2l6-7zm4 0l12 0 3 8c-1 4-6 5-9 2l-6-7z' fill='%234C1D95' stroke='%23F59E0B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='31' r='2.6' fill='%23FDE68A'/%3E%3C/svg%3E"
+  >
+
+  <!-- Tipografía místico-tecnológica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Fondo atmosférico místico-tecnológico (CSS puro) -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--violet"></div>
+    <div class="ambient-orb ambient-orb--indigo"></div>
+    <div class="ambient-orb ambient-orb--gold"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-stars"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div class="page-shell">
+    <!-- =========================================================
+         ENCABEZADO / HERO
+         ========================================================= -->
+    <header class="hero" aria-labelledby="oracle-title">
+      <div class="hero-emblem" aria-hidden="true">
+        <svg
+          class="emblem-svg"
+          viewBox="0 0 120 120"
+          width="96"
+          height="96"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="heroGoldGrad" x1="18" y1="20" x2="102" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="50%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#B45309" />
+            </linearGradient>
+            <linearGradient id="heroVioletGrad" x1="20" y1="100" x2="100" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4C1D95" />
+              <stop offset="55%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+            <radialGradient id="heroCoreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45" />
+              <stop offset="55%" stop-color="#6D28D9" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#0B0F19" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Aura central -->
+          <circle cx="60" cy="60" r="52" fill="url(#heroCoreGlow)" />
+
+          <!-- Órbitas geométricas sutiles -->
+          <circle cx="60" cy="60" r="53" stroke="url(#heroVioletGrad)" stroke-opacity="0.45" stroke-width="1" />
+          <circle
+            cx="60"
+            cy="60"
+            r="44"
+            stroke="#F59E0B"
+            stroke-opacity="0.35"
+            stroke-width="0.9"
+            stroke-dasharray="2 5"
+          />
+          <ellipse
+            cx="60"
+            cy="60"
+            rx="51"
+            ry="20"
+            transform="rotate(-24 60 60)"
+            stroke="#A78BFA"
+            stroke-opacity="0.28"
+            stroke-width="0.85"
+          />
+          <ellipse
+            cx="60"
+            cy="60"
+            rx="51"
+            ry="20"
+            transform="rotate(24 60 60)"
+            stroke="#F59E0B"
+            stroke-opacity="0.22"
+            stroke-width="0.85"
+          />
+
+          <!-- Nodos cardinales -->
+          <circle cx="60" cy="7" r="2" fill="#F59E0B" />
+          <circle cx="60" cy="113" r="1.8" fill="#A78BFA" />
+          <circle cx="7" cy="60" r="1.8" fill="#A78BFA" />
+          <circle cx="113" cy="60" r="2" fill="#F59E0B" />
+
+          <!-- Mariposa geométrica místico-tecnológica -->
+          <g class="emblem-butterfly">
+            <!-- Ala superior izquierda -->
+            <path
+              d="M58 57 L34 31 C27 28 22 35 25 43 L34 57 L58 61 Z"
+              fill="#4C1D95"
+              fill-opacity="0.28"
+              stroke="url(#heroGoldGrad)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <!-- Filigrana interior izquierda -->
+            <path
+              d="M55 58 L37 40 L33 52 L55 59"
+              stroke="#C4B5FD"
+              stroke-opacity="0.65"
+              stroke-width="0.85"
+              stroke-linejoin="round"
+            />
+            <!-- Ala inferior izquierda -->
+            <path
+              d="M58 62 L35 61 L30 75 C32 82 40 84 46 79 L58 66 Z"
+              fill="#4C1D95"
+              fill-opacity="0.2"
+              stroke="url(#heroGoldGrad)"
+              stroke-width="1.35"
+              stroke-linejoin="round"
+            />
+
+            <!-- Ala superior derecha -->
+            <path
+              d="M62 57 L86 31 C93 28 98 35 95 43 L86 57 L62 61 Z"
+              fill="#4C1D95"
+              fill-opacity="0.28"
+              stroke="url(#heroGoldGrad)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <!-- Filigrana interior derecha -->
+            <path
+              d="M65 58 L83 40 L87 52 L65 59"
+              stroke="#C4B5FD"
+              stroke-opacity="0.65"
+              stroke-width="0.85"
+              stroke-linejoin="round"
+            />
+            <!-- Ala inferior derecha -->
+            <path
+              d="M62 62 L85 61 L90 75 C88 82 80 84 74 79 L62 66 Z"
+              fill="#4C1D95"
+              fill-opacity="0.2"
+              stroke="url(#heroGoldGrad)"
+              stroke-width="1.35"
+              stroke-linejoin="round"
+            />
+
+            <!-- Antenas y eje central -->
+            <path
+              d="M59 49 C57 42 53 38 49 36 M61 49 C63 42 67 38 71 36"
+              stroke="#FDE68A"
+              stroke-width="1.15"
+              stroke-linecap="round"
+            />
+            <circle cx="49" cy="36" r="1.4" fill="#F59E0B" />
+            <circle cx="71" cy="36" r="1.4" fill="#F59E0B" />
+            <path
+              d="M60 47 L62.5 58 L60 76 L57.5 58 Z"
+              fill="url(#heroGoldGrad)"
+            />
+            <circle cx="60" cy="57" r="2.2" fill="#F8FAFC" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="hero-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>MOTOR CAUSAL · HORIZONTE 10 AÑOS</span>
+      </p>
+
+      <h1 id="oracle-title" class="hero-title">Oráculo del Efecto Mariposa</h1>
+
+      <p class="hero-subtitle">
+        Confiesa una pequeña decisión trivial de hoy y observa cómo un simple aleteo
+        desata una reacción en cadena capaz de transformar el mundo en los próximos 10 años.
+      </p>
+    </header>
+
+    <main id="main-content" class="main-stack">
+      <!-- =========================================================
+           TARJETA DE ENTRADA (FORMULARIO DE CONSULTA)
+           ========================================================= -->
+      <section class="glass-card query-card" id="query-section" aria-labelledby="query-heading">
+        <div class="card-header">
+          <span class="card-eyebrow">01 · Semilla Temporal</span>
+          <h2 id="query-heading" class="card-title">Introduce tu decisión trivial</h2>
+        </div>
+
+        <form id="oracle-form" class="oracle-form" data-oracle-form novalidate>
+          <!-- Campo de texto principal -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="decision-input" class="field-label">
+                ¿Qué pequeña acción hiciste (o evitaste hacer) hoy?
+              </label>
+              <span class="char-counter" aria-live="polite">
+                <span id="char-count">0</span> / 250
+              </span>
+            </div>
+
+            <div class="textarea-wrap">
+              <textarea
+                id="decision-input"
+                name="decision"
+                class="decision-textarea"
+                maxlength="250"
+                rows="3"
+                required
+                placeholder="Ej: Cambié mi ruta habitual al trabajo porque vi un gato negro en la esquina..."
+                aria-describedby="decision-hint"
+              ></textarea>
+            </div>
+            <p id="decision-hint" class="field-hint">
+              Cuanto más cotidiana parezca la decisión, más inesperada será su resonancia futura.
+            </p>
+          </div>
+
+          <!-- 4 Chips de ejemplos clicables -->
+          <div class="examples-group" aria-labelledby="examples-label">
+            <span id="examples-label" class="group-caption">O prueba con un detonante rápido:</span>
+            <div class="examples-list" id="example-chips" role="group" aria-label="Ejemplos de decisiones">
+              <button
+                type="button"
+                class="example-chip"
+                data-example="Hoy desayuné arepa con queso en lugar de cereal"
+              >
+                <span class="chip-spark" aria-hidden="true">✦</span>
+                <span>Hoy desayuné arepa con queso en lugar de cereal</span>
+              </button>
+
+              <button
+                type="button"
+                class="example-chip"
+                data-example="Dejé pasar el primer bus"
+              >
+                <span class="chip-spark" aria-hidden="true">✦</span>
+                <span>Dejé pasar el primer bus</span>
+              </button>
+
+              <button
+                type="button"
+                class="example-chip"
+                data-example="Me quedé 5 minutos más en la cama"
+              >
+                <span class="chip-spark" aria-hidden="true">✦</span>
+                <span>Me quedé 5 minutos más en la cama</span>
+              </button>
+
+              <button
+                type="button"
+                class="example-chip"
+                data-example="Di 'me gusta' por error a una foto de 2018"
+              >
+                <span class="chip-spark" aria-hidden="true">✦</span>
+                <span>Di 'me gusta' por error a una foto de 2018</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selector de Tono Narrativo -->
+          <fieldset class="tone-fieldset" id="tone-selector">
+            <legend class="group-caption">Elige la frecuencia narrativa del Oráculo</legend>
+
+            <div class="tone-grid">
+              <!-- Opción 1: Dramático Apocalíptico -->
+              <div class="tone-option">
+                <input
+                  type="radio"
+                  id="tone-dramatico"
+                  name="tone"
+                  value="dramatico-apocaliptico"
+                  class="tone-radio"
+                >
+                <label for="tone-dramatico" class="tone-card" data-tone-card="dramatico-apocaliptico">
+                  <span class="tone-card-top">
+                    <span class="tone-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="12" cy="12" r="7" />
+                        <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round" />
+                        <path d="M15.5 8.5A5.5 5.5 0 0 1 8.5 15.5" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="tone-indicator" aria-hidden="true"></span>
+                  </span>
+                  <span class="tone-title">Dramático Apocalíptico</span>
+                  <span class="tone-desc">Tensión épica, presagios sombríos y colapso solemne.</span>
+                </label>
+              </div>
+
+              <!-- Opción 2: Comedia Absurda (default checked) -->
+              <div class="tone-option">
+                <input
+                  type="radio"
+                  id="tone-comedia"
+                  name="tone"
+                  value="comedia-absurda"
+                  class="tone-radio"
+                  checked
+                >
+                <label for="tone-comedia" class="tone-card" data-tone-card="comedia-absurda">
+                  <span class="tone-card-top">
+                    <span class="tone-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" stroke-linejoin="round" />
+                        <circle cx="19" cy="18" r="1.5" />
+                        <circle cx="5.5" cy="18.5" r="1" />
+                      </svg>
+                    </span>
+                    <span class="tone-indicator" aria-hidden="true"></span>
+                  </span>
+                  <span class="tone-title">Comedia Absurda</span>
+                  <span class="tone-desc">Caos ridículo, giros hilarantes y escalada surrealista.</span>
+                </label>
+              </div>
+
+              <!-- Opción 3: Ciencia Ficción Futurista -->
+              <div class="tone-option">
+                <input
+                  type="radio"
+                  id="tone-scifi"
+                  name="tone"
+                  value="ciencia-ficcion-futurista"
+                  class="tone-radio"
+                >
+                <label for="tone-scifi" class="tone-card" data-tone-card="ciencia-ficcion-futurista">
+                  <span class="tone-card-top">
+                    <span class="tone-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-28 12 12)" />
+                        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(28 12 12)" />
+                        <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+                      </svg>
+                    </span>
+                    <span class="tone-indicator" aria-hidden="true"></span>
+                  </span>
+                  <span class="tone-title">Ciencia Ficción Futurista</span>
+                  <span class="tone-desc">Singularidad tecnológica, paradojas y colonias orbitales.</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Contenedor de error accesible -->
+          <div id="form-error" class="form-error is-hidden" role="alert" aria-live="assertive"></div>
+
+          <!-- Botón principal dorado -->
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn-primary">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="btn-label">Consultar al Oráculo</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- =========================================================
+           ESTADO DE CARGA
+           ========================================================= -->
+      <section
+        id="loading-state"
+        class="glass-card loading-card is-hidden"
+        aria-labelledby="loading-heading"
+        aria-busy="true"
+        data-state="loading"
+      >
+        <div class="preview-bar">
+          <span class="preview-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Sincronizando línea temporal
+          </span>
+        </div>
+
+        <h2 id="loading-heading" class="sr-only">Consultando al Oráculo del Efecto Mariposa</h2>
+
+        <!-- Reloj astrológico con mariposa central -->
+        <div class="astrolabe-stage" aria-hidden="true">
+          <svg
+            class="astrolabe-svg"
+            viewBox="0 0 220 220"
+            width="200"
+            height="200"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="loaderAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.32" />
+                <stop offset="45%" stop-color="#4C1D95" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#0B0F19" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="loaderGold" x1="65" y1="70" x2="155" y2="150" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE68A" />
+                <stop offset="50%" stop-color="#F59E0B" />
+                <stop offset="100%" stop-color="#D97706" />
+              </linearGradient>
+              <linearGradient id="loaderViolet" x1="20" y1="20" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A78BFA" />
+                <stop offset="50%" stop-color="#4C1D95" />
+                <stop offset="100%" stop-color="#F59E0B" />
+              </linearGradient>
+            </defs>
+
+            <!-- Halo ambiental -->
+            <circle cx="110" cy="110" r="96" fill="url(#loaderAura)" />
+
+            <!-- Anillo exterior: reloj astrológico con 12 marcas -->
+            <g class="astrolabe-ring astrolabe-ring--outer">
+              <circle cx="110" cy="110" r="94" stroke="url(#loaderViolet)" stroke-opacity="0.55" stroke-width="1.2" />
+              <circle
+                cx="110"
+                cy="110"
+                r="86"
+                stroke="#6D28D9"
+                stroke-opacity="0.45"
+                stroke-width="1"
+                stroke-dasharray="2 7"
+              />
+              <!-- 12 marcas horarias astrológicas -->
+              <g stroke="#F59E0B" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round">
+                <line x1="110" y1="12" x2="110" y2="20" />
+                <line x1="110" y1="200" x2="110" y2="208" />
+                <line x1="12" y1="110" x2="20" y2="110" />
+                <line x1="200" y1="110" x2="208" y2="110" />
+                <line x1="159" y1="25" x2="155" y2="32" />
+                <line x1="65" y1="188" x2="61" y2="195" />
+                <line x1="195" y1="61" x2="188" y2="65" />
+                <line x1="32" y1="155" x2="25" y2="159" />
+                <line x1="195" y1="159" x2="188" y2="155" />
+                <line x1="32" y1="65" x2="25" y2="61" />
+                <line x1="159" y1="195" x2="155" y2="188" />
+                <line x1="65" y1="32" x2="61" y2="25" />
+              </g>
+              <circle cx="110" cy="16" r="3" fill="#F59E0B" />
+              <circle cx="110" cy="204" r="2.2" fill="#A78BFA" />
+            </g>
+
+            <!-- Anillo intermedio: órbita contrarrotatoria -->
+            <g class="astrolabe-ring astrolabe-ring--middle">
+              <circle
+                cx="110"
+                cy="110"
+                r="72"
+                stroke="#A78BFA"
+                stroke-opacity="0.45"
+                stroke-width="1.1"
+                stroke-dasharray="18 8 4 8"
+              />
+              <polygon
+                points="110,41 169,144 51,144"
+                stroke="#4C1D95"
+                stroke-opacity="0.5"
+                stroke-width="0.9"
+              />
+              <circle cx="174" cy="78" r="3.4" fill="#FDE68A" />
+              <circle cx="46" cy="142" r="2.8" fill="#8B5CF6" />
+            </g>
+
+            <!-- Anillo interno y aguja temporal -->
+            <g class="astrolabe-ring astrolabe-ring--inner">
+              <circle
+                cx="110"
+                cy="110"
+                r="52"
+                stroke="#F59E0B"
+                stroke-opacity="0.5"
+                stroke-width="1"
+                stroke-dasharray="3 5"
+              />
+              <!-- Aguja del reloj astrológico -->
+              <line
+                x1="110"
+                y1="58"
+                x2="110"
+                y2="74"
+                stroke="#FDE68A"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <polygon points="110,51 113.5,59 106.5,59" fill="#F59E0B" />
+            </g>
+
+            <!-- Mariposa central con aleteo suave -->
+            <g class="loader-butterfly">
+              <!-- Ala izquierda -->
+              <g class="butterfly-wing butterfly-wing--left">
+                <path
+                  d="M108 107 L84 82 C77 79 72 86 75 94 L84 108 L108 111 Z"
+                  fill="#4C1D95"
+                  fill-opacity="0.45"
+                  stroke="url(#loaderGold)"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M105 108 L88 92 L84 103 L105 109"
+                  stroke="#DDD6FE"
+                  stroke-opacity="0.7"
+                  stroke-width="0.9"
+                />
+                <path
+                  d="M108 112 L86 111 L81 124 C83 131 91 133 97 128 L108 116 Z"
+                  fill="#6D28D9"
+                  fill-opacity="0.32"
+                  stroke="url(#loaderGold)"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+              </g>
+
+              <!-- Ala derecha -->
+              <g class="butterfly-wing butterfly-wing--right">
+                <path
+                  d="M112 107 L136 82 C143 79 148 86 145 94 L136 108 L112 111 Z"
+                  fill="#4C1D95"
+                  fill-opacity="0.45"
+                  stroke="url(#loaderGold)"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M115 108 L132 92 L136 103 L115 109"
+                  stroke="#DDD6FE"
+                  stroke-opacity="0.7"
+                  stroke-width="0.9"
+                />
+                <path
+                  d="M112 112 L134 111 L139 124 C137 131 129 133 123 128 L112 116 Z"
+                  fill="#6D28D9"
+                  fill-opacity="0.32"
+                  stroke="url(#loaderGold)"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+              </g>
+
+              <!-- Cuerpo central y antenas -->
+              <g class="butterfly-core">
+                <path
+                  d="M109 98 C107 91 103 87 99 85 M111 98 C113 91 117 87 121 85"
+                  stroke="#FDE68A"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                />
+                <circle cx="99" cy="85" r="1.5" fill="#F59E0B" />
+                <circle cx="121" cy="85" r="1.5" fill="#F59E0B" />
+                <path d="M110 96 L112.8 109 L110 127 L107.2 109 Z" fill="url(#loaderGold)" />
+                <circle cx="110" cy="108" r="2.5" fill="#F8FAFC" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Mensajes rotativos en CSS puro -->
+        <div class="loading-messages" id="loading-messages" role="status" aria-live="polite">
+          <p class="loading-message loading-message--1">Calculando bifurcaciones temporales...</p>
+          <p class="loading-message loading-message--2">Consultando archivos del año 2036...</p>
+          <p class="loading-message loading-message--3">Amplificando ondas de caos cuántico...</p>
+        </div>
+
+        <div class="loading-track" aria-hidden="true">
+          <span class="loading-track-bar"></span>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TARJETA DE RESULTADOS — LÍNEA TEMPORAL DE 4 ETAPAS
+           ========================================================= -->
+      <section
+        id="result-card"
+        class="glass-card result-card is-hidden"
+        aria-labelledby="prophecy-title"
+        aria-live="polite"
+        data-state="result"
+      >
+        <header class="result-header">
+          <div class="result-badges">
+            <span id="result-badge" class="gold-badge">
+              <span aria-hidden="true">✦</span>
+              <span>Profecía Revelada</span>
+            </span>
+            <span class="meta-divider" aria-hidden="true">/</span>
+            <span id="result-tone-badge" class="meta-badge" data-result-tone="comedia-absurda">
+              Tono: Comedia Absurda
+            </span>
+          </div>
+
+          <h2 id="prophecy-title" class="prophecy-title"></h2>
+
+          <p id="result-decision-echo" class="prophecy-seed">
+            Detonante registrado:
+            <span id="prophecy-seed-text"></span>
+          </p>
+        </header>
+
+        <!-- Línea de tiempo vertical de 4 etapas -->
+        <ol class="timeline" id="prophecy-timeline" aria-label="Línea temporal de la profecía en 4 etapas">
+          <!-- Etapa 1 -->
+          <li id="stage-inmediato" class="timeline-stage" data-stage="inmediato">
+            <div class="timeline-node" aria-hidden="true">
+              <span class="node-index">01</span>
+            </div>
+            <article class="stage-card">
+              <header class="stage-header">
+                <span class="stage-time">INMEDIATO</span>
+                <h3 class="stage-title">El Detonante</h3>
+              </header>
+              <p class="stage-text" data-stage-text="inmediato"></p>
+            </article>
+          </li>
+
+          <!-- Etapa 2 -->
+          <li id="stage-horas-24" class="timeline-stage" data-stage="horas_24">
+            <div class="timeline-node" aria-hidden="true">
+              <span class="node-index">02</span>
+            </div>
+            <article class="stage-card">
+              <header class="stage-header">
+                <span class="stage-time">24 HORAS</span>
+                <h3 class="stage-title">La Reacción en Cadena</h3>
+              </header>
+              <p class="stage-text" data-stage-text="horas_24"></p>
+            </article>
+          </li>
+
+          <!-- Etapa 3 -->
+          <li id="stage-ano-1" class="timeline-stage" data-stage="ano_1">
+            <div class="timeline-node" aria-hidden="true">
+              <span class="node-index">03</span>
+            </div>
+            <article class="stage-card">
+              <header class="stage-header">
+                <span class="stage-time">AÑO 1</span>
+                <h3 class="stage-title">Escala Global</h3>
+              </header>
+              <p class="stage-text" data-stage-text="ano_1"></p>
+            </article>
+          </li>
+
+          <!-- Etapa 4 (Desenlace Final con realce dorado) -->
+          <li id="stage-anos-10" class="timeline-stage timeline-stage--finale" data-stage="anos_10">
+            <div class="timeline-node timeline-node--gold" aria-hidden="true">
+              <span class="node-index">✦</span>
+            </div>
+            <article class="stage-card stage-card--finale">
+              <header class="stage-header">
+                <span class="stage-time stage-time--gold">AÑO 10</span>
+                <h3 class="stage-title stage-title--gold">El Desenlace Final</h3>
+              </header>
+              <p class="stage-text" data-stage-text="anos_10"></p>
+            </article>
+          </li>
+        </ol>
+
+        <!-- Pie de tarjeta con acciones -->
+        <footer class="result-footer">
+          <div class="result-actions">
+            <button type="button" id="share-btn" class="btn-share">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+              </span>
+              <span class="btn-share-label">Compartir profecía</span>
+            </button>
+
+            <button type="button" id="reset-btn" class="btn-secondary">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </span>
+              <span>Consultar otra decisión</span>
+            </button>
+          </div>
+          <p id="share-feedback" class="share-feedback is-hidden" role="status" aria-live="polite"></p>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de vista previa y descarga de tarjeta de profecía -->
+  <div
+    id="share-modal"
+    class="share-modal is-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="share-modal-title"
+  >
+    <div class="share-modal-backdrop" data-close-modal></div>
+    <div class="share-modal-dialog glass-card">
+      <header class="share-modal-header">
+        <div>
+          <span class="card-eyebrow">Tarjeta Descargable</span>
+          <h2 id="share-modal-title" class="share-modal-title">Compartir Profecía</h2>
+        </div>
+        <button
+          type="button"
+          id="close-share-modal"
+          class="modal-close-btn"
+          aria-label="Cerrar vista previa"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="share-preview-frame">
+        <img
+          id="share-card-preview"
+          class="share-card-preview"
+          alt="Tarjeta visual generada con la profecía revelada"
+        >
+      </div>
+
+      <div class="share-modal-actions">
+        <button type="button" id="download-card-btn" class="btn-primary share-action-btn">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </span>
+          <span>Descargar tarjeta (PNG)</span>
+        </button>
+
+        <button type="button" id="native-share-btn" class="btn-secondary share-action-btn is-hidden">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+          </span>
+          <span>Compartir imagen</span>
+        </button>
+      </div>
+      <p id="modal-share-feedback" class="share-feedback is-hidden" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</body>
+</html>
